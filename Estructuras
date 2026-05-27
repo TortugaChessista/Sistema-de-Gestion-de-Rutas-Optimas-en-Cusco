@@ -1,0 +1,98 @@
+import math
+
+# ==========================================
+# 1. ESTRUCTURAS DE DATOS
+# ==========================================
+class Pedido:
+    """Representa un pedido de entrega en la ciudad del Cusco."""
+    def __init__(self, id_pedido, cliente, x, y, urgencia, peso):
+        self.id = id_pedido
+        self.cliente = cliente
+        self.x = x  # Coordenada X (simulada) 
+        self.y = y  # Coordenada Y (simulada) 
+        self.urgencia = urgencia  # 1: Muy urgente, 2: Urgente, 3: Normal 
+        self.peso = peso  # Útil para el problema de la mochila (Programación Dinámica) [cite: 41]
+
+    def __repr__(self):
+        return f"Pedido({self.id} | {self.cliente} | Urgencia: {self.urgencia} | Peso: {self.peso})"
+
+class SistemaGestionCusco:
+    def __init__(self):
+        self.lista_pedidos = []
+
+    def ingresar_pedido(self, pedido):
+        self.lista_pedidos.append(pedido)
+        print(f"✅ Pedido {pedido.id} ingresado al sistema.")
+
+    # ==========================================
+    # 2. ORDENACIÓN Y BÚSQUEDA 
+    # ==========================================
+    def buscar_pedido_por_id(self, id_buscar):
+        """Búsqueda lineal rápida por ID de pedido."""
+        for pedido in self.lista_pedidos:
+            if pedido.id == id_buscar:
+                return pedido
+        return None
+
+    def ordenar_por_urgencia(self):
+        """Ordena los pedidos dando prioridad a los más urgentes (menor número)."""
+        # Usamos el algoritmo de ordenamiento incorporado de Python (Timsort)
+        self.lista_pedidos.sort(key=lambda p: p.urgencia)
+        print("📋 Lista ordenada por urgencia.")
+
+    # ==========================================
+    # 3. ZONA DE ALGORITMOS AVANZADOS (Por implementar)
+    # ==========================================
+    
+    def ruta_voraz_emergencia(self, x_actual, y_actual):
+        """
+        ENFOQUE GREEDY: Asignación de entregas rápidas[cite: 32, 33].
+        Debe ir siempre al punto más cercano sin pensar en el panorama global[cite: 34].
+        """
+        print("Implementar Greedy aquí...")
+        pass
+
+    def segmentar_ciudad_cuadrantes(self):
+        """
+        DIVIDE Y VENCERÁS: Dividir el mapa de Cusco en zonas/cuadrantes[cite: 35, 36, 37].
+        Para que cada repartidor resuelva solo su sub-zona[cite: 38].
+        """
+        print("Implementar Divide y Vencerás aquí...")
+        pass
+
+    def cargar_mochila_repartidor(self, capacidad_maxima):
+        """
+        PROGRAMACIÓN DINÁMICA: Problema de la Mochila (Knapsack)[cite: 39, 41].
+        Maximizar el valor/cantidad de pedidos sin exceder el peso máximo[cite: 41].
+        """
+        print("Implementar Programación Dinámica aquí...")
+        pass
+
+    def ruta_evitando_calles_cerradas(self, origen, destino, calles_bloqueadas):
+        """
+        BACKTRACKING: Rutas con restricciones estrictas (ej. San Blas a Wanchaq)[cite: 43, 44, 45].
+        """
+        print("Implementar Backtracking aquí...")
+        pass
+
+# ==========================================
+# 4. PRUEBA DEL SISTEMA
+# ==========================================
+if __name__ == "__main__":
+    sistema = SistemaGestionCusco()
+
+    # Creando algunos pedidos de prueba simulando zonas de Cusco 
+    sistema.ingresar_pedido(Pedido("P001", "Hotel San Blas", 10, 20, urgencia=3, peso=5))
+    sistema.ingresar_pedido(Pedido("P002", "Restaurante Plaza", 5, 5, urgencia=1, peso=2))
+    sistema.ingresar_pedido(Pedido("P003", "Casa Wanchaq", 30, 40, urgencia=2, peso=10))
+
+    # Probando la búsqueda 
+    print("\n--- Buscando Pedido P002 ---")
+    encontrado = sistema.buscar_pedido_por_id("P002")
+    print(encontrado)
+
+    # Probando la ordenación 
+    print("\n--- Ordenando Pedidos ---")
+    sistema.ordenar_por_urgencia()
+    for p in sistema.lista_pedidos:
+        print(p)
